@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>جمعية ثروة طيبة - نسخة ثابتة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#333333;
+      --muted:#7b8a82;
+      --primary:#2e8b63; /* أخضر داكن */
+      --primary-light:#a9cf66; /* أخضر فاتح */
+      --accent:#1f5f4a;
+      --card:#f7f9f6;
+      --shadow: 0 6px 18px rgba(23,40,30,0.06);
+      --radius:18px;
+      --radius-sm:10px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);scroll-behavior: smooth;}
+    a{color:inherit;text-decoration:none}
+    header{display:flex;align-items:center;justify-content:space-between;padding:28px 60px;position:relative;}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:70px}
+    nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;align-items:center;}
+    nav a{color:var(--muted);transition:color 0.3s;}
+    nav a:hover{color:var(--primary);}
+    .cart-icon{position:relative;cursor:pointer;display:flex;align-items:center;gap:5px;}
+    .cart-count{position:absolute;top:-8px;right:-8px;background:var(--primary);color:white;border-radius:50%;width:18px;height:18px;font-size:12px;display:flex;align-items:center;justify-content:center;}
+
+    /* Hamburger Menu */
+    .hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+    .hamburger span{width:25px;height:3px;background:var(--text);border-radius:2px;transition:all 0.3s;}
+    .mobile-nav{display:none;position:fixed;top:0;right:0;width:80%;height:100%;background:white;z-index:1001;padding:20px;box-shadow:-5px 0 15px rgba(0,0,0,0.1);overflow-y:auto;}
+    .mobile-nav.active{display:block;}
+    .mobile-nav-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;}
+    .mobile-nav ul{list-style:none;padding:0;margin:0;}
+    .mobile-nav li{margin-bottom:15px;}
+    .mobile-nav a{font-size:18px;font-weight:600;color:var(--text);}
+    .mobile-nav .cart-icon{margin-top:20px;display:flex;align-items:center;gap:10px;font-size:18px;}
+    .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;}
+    .overlay.active{display:block;}
+
+    /* Hero */
+    .hero{max-width:1200px;margin:0 auto;padding:40px 20px;opacity:0;transform:translateY(20px);animation:fadeInUp 0.8s ease forwards;}
+    .hero-inner{display:flex;gap:30px;align-items:center}
+    .hero .image{flex:1}
+    .hero .image img{width:100%;border-radius:14px;box-shadow:var(--shadow)}
+    .hero .content{flex:1;padding:10px 30px}
+    .hero h1{font-size:22px;margin:0 0 12px}
+    .hero p{color:var(--muted);line-height:1.7}
+    .btns{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:700;transition:all 0.3s;font-size:14px;}
+    .btn.primary{background:var(--primary);color:#fff}
+    .btn.primary:hover{background:var(--accent);}
+    .btn.secondary{background:transparent;border:2px solid var(--primary-light);color:var(--primary)}
+    .btn.secondary:hover{background:var(--primary-light);color:white;}
+
+    /* Partners Slider */
+    .partners-container{overflow:hidden;padding:30px 0;position:relative;}
+    .partners{display:flex;gap:60px;animation:scroll 30s linear infinite;width:max-content;}
+    .partners img{height:38px;opacity:0.95;}
+    @keyframes scroll{
+      0%{transform:translateX(0);}
+      100%{transform:translateX(-50%);}
+    }
+
+    /* Donations section */
+    .section{max-width:1200px;margin:60px auto;padding:0 20px;opacity:0;transform:translateY(20px);}
+    .section.visible{opacity:1;transform:translateY(0);transition:opacity 0.6s ease, transform 0.6s ease;}
+    .section .title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .section h2{margin:0;font-size:20px}
+    .cards{display:flex;gap:18px}
+    .card{background:var(--card);border-radius:16px;padding:16px;flex:1;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;}
+    .card .thumb{height:120px;border-radius:12px;background:#dfeee6;margin-bottom:10px;overflow:hidden;position:relative;}
+    .card .thumb img{width:100%;height:100%;object-fit:cover}
+    .donation-percent{position:absolute;top:10px;left:10px;background:var(--primary);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;}
+    .donation-title{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:white;padding:5px 10px;border-radius:6px;font-size:14px;}
+    .donation-info{display:flex;justify-content:space-between;margin:10px 0;font-size:14px;}
+    .progress{height:8px;background:#e9e9e9;border-radius:999px;margin:12px 0;overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:999px;}
+    .card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px;}
+    .card .meta .actions{display:flex;gap:8px;align-items:center;}
+    .pill{background:#fff;padding:6px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.05);font-weight:600}
+    .donation-donors{display:flex;align-items:center;gap:5px;}
+    .donation-donors img{width:24px;height:24px;border-radius:50%;}
+    .cart-add{background:var(--primary-light);color:white;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:14px;transition:all 0.3s;}
+    .cart-add:hover{background:var(--primary);}
+    .donation-input{display:flex;align-items:center;gap:8px;margin-top:10px;}
+    .donation-input input{flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:8px;font-family:'Tajawal';}
+    .donation-amount{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;}
+
+    /* Testimonials + Appointments */
+    .two-col{display:flex;gap:28px;align-items:flex-start}
+    .testimonials{flex:2;display:flex;flex-direction:column;gap:16px}
+    .testimonials-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .testimonials-header .logo-small{height:40px;}
+    .testimonial{background:#fff;border:1px solid #e6efe7;border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .testimonial .author{display:flex;gap:12px;align-items:center}
+    .author img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+    .testimonial-date{color:var(--muted);font-size:12px;margin-top:5px;}
+    .appointment{flex:1;background:var(--card);border-radius:12px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;}
+    .appointment h3{margin:0 0 15px;font-size:18px;}
+    .appointment .times{background:#fff;border-radius:10px;padding:15px;margin-bottom:15px;flex-grow:1;display:flex;flex-direction:column;justify-content:center;}
+    .appointment .times p{padding:12px;margin:8px 0;background:#f5f5f5;border-radius:8px;font-size:16px;}
+
+    /* News cards */
+    .news{display:flex;gap:18px;margin-top:34px}
+    .news .news-card{background:#fff;border-radius:12px;padding:12px;flex:1;box-shadow:var(--shadow)}
+    .news .news-card img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+    .news .news-card h4{margin:10px 0 6px}
+    .news .news-card p{color:var(--muted);font-size:14px}
+    .news .news-card .more{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--primary);color:#fff}
+
+    /* Cart Modal */
+    .cart-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;}
+    .cart-content{background:white;border-radius:12px;padding:20px;width:90%;max-width:500px;max-height:80vh;overflow-y:auto;}
+    .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;}
+    .cart-items .cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;}
+    .cart-total{text-align:left;margin-top:15px;font-weight:bold;}
+
+    footer{padding:28px 60px;color:var(--muted);font-size:14px;text-align:center;}
+
+    /* Animations */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+      header{padding:18px 20px;}
+      .hero{padding:30px 20px;}
+      .hero-inner{flex-direction:column}
+      .cards{flex-direction:column}
+      .two-col{flex-direction:column;gap:20px;}
+      .news{flex-direction:column}
+      .testimonials-header{flex-direction:column;gap:10px;}
+      .section{margin:40px auto;}
+      
+      /* Mobile Navigation */
+      nav ul{display:none;}
+      .hamburger{display:flex;}
+      .logo img{height:50px;}
+      
+      /* Mobile Appointment Section */
+      .appointment{width:100%;}
+      .appointment .times p{font-size:18px;padding:15px;}
+      
+      /* Mobile Donation Cards */
+      .card .meta{flex-wrap: nowrap;}
+      .card .meta .actions{flex-wrap: nowrap;}
+      .donation-input{flex-direction: column;}
+      .donation-input input{width: 100%;}
+    }
+    
+    @media(max-width:480px){
+      .hero .content{padding:0;}
+      .btns{flex-direction:column;}
+      .btn{text-align:center;}
+      .donation-info{flex-direction:column;gap:8px;}
+      .card .meta{flex-direction:row;gap:10px;}
+      .card .meta .actions{width:100%;justify-content:space-between;}
+      .appointment h3{font-size:16px;}
+      .donation-amount{font-size:14px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/Ek42k9Eu_400x400-removebg-preview.png" alt="ثروة طيبة">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">الخدمات</a></li>
+        <li><a href="#clinic">العياده</a></li>
+        <li><a href="#news">أخبار ومقالات</a></li>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">تسجيل</a></li>
+        <li class="cart-icon" onclick="toggleCart()">
+          <i class="fas fa-shopping-basket"></i>
+          <span class="cart-count">0</span>
+        </li>
+      </ul>
+    </nav>
+    <div class="hamburger" onclick="toggleMobileNav()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="overlay" id="overlay" onclick="toggleMobileNav()"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <div class="logo">
+        <img src="images/Ek42k9Eu_400x400-removebg-preview.png" alt="ثروة طيبة" height="40">
+      </div>
+      <button onclick="toggleMobileNav()" style="background:none;border:none;font-size:24px;cursor:pointer;">✕</button>
+    </div>
+    <ul>
+      <li><a href="#" onclick="toggleMobileNav()">الخدمات</a></li>
+      <li><a href="#clinic" onclick="toggleMobileNav()">العياده</a></li>
+      <li><a href="#news" onclick="toggleMobileNav()">أخبار ومقالات</a></li>
+      <li><a href="#" onclick="toggleMobileNav()">من نحن</a></li>
+      <li><a href="#" onclick="toggleMobileNav()">تسجيل</a></li>
+      <li class="cart-icon" onclick="toggleCart(), toggleMobileNav()">
+        <i class="fas fa-shopping-basket"></i> سلة التبرعات
+        <span class="cart-count">0</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="image">
+        <img src="images/rX4T7x5Aj7WViwQxyKVo5ywjATiQyVPmTs0oaXAo.webp" alt="اجتماع شراكة">
+      </div>
+      <div class="content">
+        <h1>معاً لرعاية كل كائن حي — أهلًا بكم في جمعية ثروة طيبة</h1>
+        <p>نسعى لتقديم أفضل رعاية طبية وتعليمية للحيوانات المحتاجة، ونفتح باب العطاء والمشاركة المجتمعية.</p>
+        <div class="btns">
+          <a class="btn primary" href="#">تبرع الآن</a>
+          <a class="btn secondary" href="#">مشاهدة المزيد</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- partners -->
+  <div class="partners-container">
+    <div class="partners">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <!-- تكرار الصور لتحقيق تأثير التمرير المستمر -->
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+      <img src="images/1760455730_0_s__1_-removebg-preview.png" alt="شريك">
+    </div>
+  </div>
+
+  <!-- Donations -->
+  <section class="section" id="donations">
+    <div class="title-row">
+      <h2>التبرعات</h2>
+      <a class="pill" href="#">المزيد من التبرعات</a>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="thumb">
+          <img src="images/d1.jpg" alt="انقاذ الحيوانات">
+          <div class="donation-percent">30%</div>
+          <div class="donation-title">إنقاذ الحيوانات</div>
+        </div>
+        <div class="donation-info">
+          <div>المطلوب: ٨٠٠٠ ر.س</div>
+          <div>المجموع: ٢٤٠٠ ر.س</div>
+        </div>
+        <div class="progress"><span style="width:30%"></span></div>
+        <div class="meta">
+          <div class="donation-amount">
+            <input type="number" class="donation-input-field" value="50" min="1" style="width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Tajawal'; text-align: center;">
+            <span>ر.س</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="donateDirectly(this)">تبرع الآن</button>
+            <button class="cart-add" onclick="addToCartWithAmount(this)">
+              <i class="fas fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <img src="images/d1.jpg" alt="حملة صحية">
+          <div class="donation-percent">70%</div>
+          <div class="donation-title">فحوصات مجانية</div>
+        </div>
+        <div class="donation-info">
+          <div>المطلوب: ٥٠٠٠ ر.س</div>
+          <div>المجموع: ٣٥٠٠ ر.س</div>
+        </div>
+        <div class="progress"><span style="width:70%"></span></div>
+        <div class="meta">
+          <div class="donation-amount">
+            <input type="number" class="donation-input-field" value="50" min="1" style="width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Tajawal'; text-align: center;">
+            <span>ر.س</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="donateDirectly(this)">تبرع الآن</button>
+            <button class="cart-add" onclick="addToCartWithAmount(this)">
+              <i class="fas fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <img src="images/d3.jpg" alt="مأوى">
+          <div class="donation-percent">50%</div>
+          <div class="donation-title">دعم المأوى</div>
+        </div>
+        <div class="donation-info">
+          <div>المطلوب: ١٢٠٠٠ ر.س</div>
+          <div>المجموع: ٦٠٠٠ ر.س</div>
+        </div>
+        <div class="progress"><span style="width:50%"></span></div>
+        <div class="meta">
+          <div class="donation-amount">
+            <input type="number" class="donation-input-field" value="50" min="1" style="width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Tajawal'; text-align: center;">
+            <span>ر.س</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="donateDirectly(this)">تبرع الآن</button>
+            <button class="cart-add" onclick="addToCartWithAmount(this)">
+              <i class="fas fa-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials + Appointment -->
+  <section class="section" id="clinic">
+    <div class="title-row">
+      <h2>العيادة</h2>
+      <a class="pill" href="#">المزيد</a>
+    </div>
+    <div class="two-col">
+      <aside class="appointment">
+        <h3>المواعيد المتاحة اليوم</h3>
+        <div class="times">
+          <p>٠٤:٠٠ مساءً</p>
+          <p>٠٦:٠٠ مساءً</p>
+          <p>٠٨:٠٠ مساءً</p>
+        </div>
+        <a class="btn primary" href="#" style="margin-top:12px;display:inline-block">احجز الآن</a>
+      </aside>
+      <div class="testimonials">
+        <div class="testimonials-header">
+          <h2>آراء بعض العملاء</h2>
+        </div>
+        <div class="testimonial">
+          <div class="author">
+            <img src="images/p1.jpg" alt="عمر">
+            <div>
+              <strong>عمر إبراهيم</strong>
+              <div style="color:var(--muted);font-size:13px">الرياض - مالك حيوانات أليفة</div>
+            </div>
+          </div>
+          <p style="margin:10px 0 0;color:var(--muted)">الخدمة عندهم جدًا راقية والدكتور يتعامل بلطف مع الحيوان، صراحةً أول مرة أشوف اهتمام بهالشكل الجميل </p>
+          <div class="testimonial-date">٢٠ فبراير ٢٠٢٥</div>
+        </div>
+
+        <div class="testimonial">
+          <div class="author">
+            <img src="images/p2.jpg" alt="محمد">
+            <div>
+              <strong>محمد أحمد</strong>
+              <div style="color:var(--muted);font-size:13px">جدة - متطوع</div>
+            </div>
+          </div>
+          <p style="margin:10px 0 0;color:var(--muted)"> عيادة مرتبة والدكتور فاهم شغله عدل، شرح لي كل التفاصيل وساعدني كثير، جزاه الله خير.</p>
+          <div class="testimonial-date">١٥ يناير ٢٠٢٥</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" id="news">
+    <h2>أخبار ومقالات</h2>
+    <div class="news">
+      <div class="news-card">
+        <img src="images/new1.webp" alt="مبادرة">
+        <h4>إطلاق مبادرة «رفق وعطاء»</h4>
+        <p>بدأت الجمعية مبادرتها الجديدة لدعم الحيوانات المشردة وتقديم الرعاية الصحية اللازمة.</p>
+        <a class="more" href="#">المزيد</a>
+      </div>
+      <div class="news-card">
+        <img src="images/new2.jpeg" alt="شراكة">
+        <h4>شراكة جديدة لتعزيز الرفق بالحيوان</h4>
+        <p>وقعت الجمعية شراكة مع مركز محلي لتوسيع خدمات العلاج والإنقاذ في المناطق النائية.</p>
+        <a class="more" href="#">المزيد</a>
+      </div>
+      <div class="news-card">
+        <img src="images/new3.jpg" alt="فعالية">
+        <h4>فعالية «يوم الرفق» بمشاركة المجتمع</h4>
+        <p>نظمت الجمعية فعالية تعليمية للأطفال لتعزيز قيم الرحمة تجاه الحيوانات.</p>
+        <a class="more" href="#">المزيد</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h3>سلة التبرعات</h3>
+        <button onclick="toggleCart()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- سيتم ملء هذا القسم بالعناصر المضافة -->
+      </div>
+      <div class="cart-total" id="cartTotal">المجموع: 0 ر.س</div>
+      <div style="margin-top: 20px; display: flex; gap: 10px;">
+        <button class="btn primary" style="flex: 1;" onclick="checkout()">إتمام التبرع</button>
+        <button class="btn secondary" style="flex: 1;" onclick="toggleCart()">متابعة التبرع</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © ٢٠٢٥ جمعية ثروة طيبة — كل الحقوق محفوظة
+  </footer>
+
+  <script>
+    // إدارة السلة
+    let cart = [];
+    
+    function addToCartWithAmount(button) {
+      const card = button.closest('.card');
+      const title = card.querySelector('.donation-title').textContent;
+      const input = card.querySelector('.donation-input-field');
+      const amount = parseInt(input.value) || 50;
+      
+      if (amount < 1) {
+        alert('يرجى إدخال مبلغ تبرع صحيح');
+        return;
+      }
+      
+      cart.push({name: title, amount});
+      updateCartUI();
+      alert(`تمت إضافة تبرع "${title}" بقيمة ${amount} ر.س إلى السلة`);
+    }
+    
+    function donateDirectly(button) {
+      const card = button.closest('.card');
+      const title = card.querySelector('.donation-title').textContent;
+      const input = card.querySelector('.donation-input-field');
+      const amount = parseInt(input.value) || 50;
+      
+      if (amount < 1) {
+        alert('يرجى إدخال مبلغ تبرع صحيح');
+        return;
+      }
+      
+      alert(`شكراً لتبرعك بمبلغ ${amount} ر.س لـ "${title}"`);
+      // هنا يمكن إضافة كود إعادة التوجيه لصفحة الدفع
+    }
+    
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+    
+    function updateCartUI() {
+      const cartCount = document.querySelectorAll('.cart-count');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      // تحديث العداد
+      cartCount.forEach(count => {
+        count.textContent = cart.length;
+      });
+      
+      // تحديث محتويات السلة
+      cartItems.innerHTML = '';
+      let total = 0;
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="text-align:center;color:var(--muted);">السلة فارغة</p>';
+      } else {
+        cart.forEach((item, index) => {
+          total += item.amount;
+          const itemElement = document.createElement('div');
+          itemElement.className = 'cart-item';
+          itemElement.innerHTML = `
+            <div>
+              <div style="font-weight:bold;">${item.name}</div>
+              <div style="font-size:14px;color:var(--muted);">${item.amount} ر.س</div>
+            </div>
+            <button onclick="removeFromCart(${index})" style="background:none;border:none;color:red;cursor:pointer;">✕</button>
+          `;
+          cartItems.appendChild(itemElement);
+        });
+      }
+      
+      // تحديث المجموع
+      cartTotal.textContent = `المجموع: ${total} ر.س`;
+    }
+    
+    function checkout() {
+      if (cart.length === 0) {
+        alert('السلة فارغة');
+        return;
+      }
+      
+      let total = cart.reduce((sum, item) => sum + item.amount, 0);
+      alert(`شكراً لتبرعك! المجموع: ${total} ر.س\nسيتم توجيهك لصفحة الدفع...`);
+      // هنا يمكن إضافة كود إعادة التوجيه لصفحة الدفع
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+    
+    function toggleCart() {
+      const modal = document.getElementById('cartModal');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+    
+    // إغلاق السلة عند النقر خارجها
+    document.getElementById('cartModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        toggleCart();
+      }
+    });
+    
+    // إدارة قائمة الموبايل
+    function toggleMobileNav() {
+      const mobileNav = document.getElementById('mobileNav');
+      const overlay = document.getElementById('overlay');
+      const hamburger = document.querySelector('.hamburger');
+      
+      mobileNav.classList.toggle('active');
+      overlay.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    }
+    
+    // تأثيرات الظهور عند التمرير
+    function checkScroll() {
+      const sections = document.querySelectorAll('.section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight * 0.85) {
+          section.classList.add('visible');
+        }
+      });
+    }
+    
+    // تفعيل تأثيرات الظهور عند التمرير
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('load', checkScroll);
+  </script>
+</body>
+</html>
